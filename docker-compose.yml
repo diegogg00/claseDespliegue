@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+  nextjs-app:
+    build:
+      context: .
+      dockerfile: dockerFile
+    container_name: carta-presentacion-nextjs
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - nextjs-network
+    # Para desarrollo, descomenta las siguientes líneas:
+    # volumes:
+    #   - .:/app
+    #   - /app/node_modules
+    # environment:
+    #   - NODE_ENV=development
+    # command: npm run dev
+
+networks:
+  nextjs-network:
+    driver: bridge
